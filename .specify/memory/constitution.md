@@ -1,55 +1,41 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: N/A → 1.0.0
+- Added principles: Spec-Driven Development, AI-First Content Creation, Clear Learning Progression, Modular and Reusable Intelligence, Practical Example-Driven Instruction, Accessibility and Inclusion
+- Added sections: Content and Technical Standards, Development Workflow
+- Templates requiring updates: ✅ none (new constitution)
+- Follow-up TODOs: none
+-->
+
+# Physical AI & Humanoid Robotics – An AI-Native Textbook Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Spec-Driven Development
+All textbook content and features must be defined in specifications before implementation; Specifications must include clear acceptance criteria, audience targeting, and learning objectives; Content changes require spec updates first
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### AI-First Content Creation
+Leverage AI tools and techniques for content generation, editing, and personalization; All content must be designed with AI enhancement in mind; Maintain human oversight for quality and accuracy
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Clear Learning Progression
+Content must follow logical progression from basic to advanced concepts; Each chapter builds on previous knowledge; Clear prerequisites and learning paths defined for different audiences
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Modular and Reusable Intelligence
+Content components must be modular and reusable across different sections; Knowledge graphs and semantic linking enable cross-referencing; Reusable examples and exercises for different learning paths
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Practical, Example-Driven Instruction
+Theory must be supported by practical examples and real-world applications; Code examples and demonstrations accompany concepts; Hands-on exercises for each major topic
 
-### [PRINCIPLE_6_NAME]
+### Accessibility and Inclusion
+Content must be accessible to diverse audiences with varying technical backgrounds; Multiple learning modalities supported (text, visual, interactive); Inclusive examples and scenarios
 
+## Content and Technical Standards
+Technology stack: Docusaurus for deployment, Markdown for content, Git for versioning; Content standards: Clear language appropriate for target audiences, consistent formatting, proper citations; Quality standards: Peer review process, accuracy verification, regular updates
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+Content creation follows spec → draft → review → approval workflow; Chapter development includes outline, draft, technical review, editorial review; Versioning follows semantic versioning with major releases for significant content additions
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+Constitution governs all project decisions; Amendments require team consensus and documented rationale; All content changes must comply with principles; Regular compliance reviews ensure adherence
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-25 | **Last Amended**: 2025-12-25
