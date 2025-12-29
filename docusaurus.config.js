@@ -1,17 +1,16 @@
 // @ts-check
-// `@type` JSDoc annotations allow IDEs and type checkers to type-check this file
-// even if it's using CommonJS.
-
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Physical AI & Humanoid Robotics – AI Systems in the Physical World',
   tagline: 'AI-Native Technical Textbook Platform',
   favicon: 'img/favicon.ico',
 
-  url: 'https://your-username.github.io',
-  baseUrl: '/book2/',
+  // Vercel deployment config (serve from root)
+  url: 'https://physical-ai-text-book.vercel.app',
+  baseUrl: '/',
 
-  organizationName: 'your-username',
+  // Still fine to keep for repo metadata
+  organizationName: 'GOV-STU',
   projectName: 'book2',
 
   markdown: {
@@ -32,8 +31,8 @@ const config = {
       {
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
-          editUrl: 'https://github.com/your-username/book2/tree/main/',
-          routeBasePath: '/', // ✅ Serve docs at root
+          editUrl: 'https://github.com/GOV-STU/book2/tree/main/',
+          routeBasePath: '/', // Docs at site root
         },
         blog: false,
         theme: {
@@ -44,11 +43,11 @@ const config = {
   ],
 
   themeConfig: {
-    image: 'img/docusaurus-social-card.jpg',
+    image: undefined,
 
     navbar: {
-      title: '', // No text
-      logo: undefined, // No logo
+      title: '',
+      logo: undefined,
       items: [
         {
           type: 'docSidebar',
@@ -57,20 +56,22 @@ const config = {
           label: 'Textbook',
         },
         {
-          href: 'https://github.com/your-username/book2',
+          href: 'https://github.com/GOV-STU/book2',
           label: 'GitHub',
           position: 'right',
         },
       ],
     },
 
-    footer: undefined, // No footer
+    footer: undefined,
 
     prism: {
       theme: require('prism-react-renderer').themes.github,
       darkTheme: require('prism-react-renderer').themes.dracula,
     },
   },
+
+  baseUrlIssueBanner: true,
 };
 
 module.exports = config;
