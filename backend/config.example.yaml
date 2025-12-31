@@ -1,0 +1,16 @@
+cohere:
+  api_key: "your_cohere_api_key_here"
+  model: "embed-multilingual-v2.0"
+
+qdrant:
+  url: "your_qdrant_cluster_url_here"
+  api_key: "your_qdrant_api_key_here"
+  collection_name: "document_embeddings"
+
+processing:
+  chunk_size: 512
+  chunk_overlap: 50
+  max_retries: 3
+  request_timeout: 30
+  batch_size: 10
+  rate_limit_delay: 1.0

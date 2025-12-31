@@ -1,0 +1,108 @@
+# Feature Specification: Book Embeddings for RAG System
+
+**Feature Branch**: `1-book-embeddings`
+**Created**: 2025-12-30
+**Status**: Draft
+**Input**: User description: "Deploy book URls, generate embeddings, and store them in a vector database
+
+Target audience: Developers integerating RAG with documentation websites
+Focus: Reliable ingestion, embedding, and storage of book content for retrieval
+
+Success criteria:
+- All public Docusaurus URLs are crawled and cleaned
+- Text is chunked and embedded using Cohere models
+- Embeddings are stored and indexed in Qdrant successfully
+- Vector search returns relevant chunks for test queries
+
+Constraints:
+- Tech stack: Python, Cohere Embeddings, Qdrant (Cloud Free Tier)
+- Data source: Deployed Vercel URLs only
+- Format: Modular scripts with clear config/env handling
+- Timeline: Complete within 3-5 tasks
+
+Not building:
+- Retrieval or ranking logic
+- Agent or chatbot logic
+- Frontend or FastAPI integretion
+- User authentication or analytics"
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Deploy Book URLs and Generate Embeddings (Priority: P1)
+
+As a developer integrating RAG with documentation websites, I want to deploy book URLs, generate embeddings, and store them in a vector database so that I can later implement retrieval functionality.
+
+**Why this priority**: This is the foundational capability needed for any RAG system - without properly ingested and embedded content, no retrieval is possible.
+
+**Independent Test**: Can be fully tested by providing a set of Docusaurus URLs, running the ingestion process, and verifying that embeddings are stored in Qdrant with proper indexing.
+
+**Acceptance Scenarios**:
+
+1. **Given** a list of public Docusaurus URLs, **When** I run the ingestion script, **Then** the system crawls all pages and stores embeddings in Qdrant successfully
+2. **Given** a Docusaurus site with various content types (text, code blocks, images descriptions), **When** I run the ingestion script, **Then** the system extracts and processes all relevant content appropriately
+
+---
+
+### User Story 2 - Configure Embedding Process (Priority: P2)
+
+As a developer, I want to configure the embedding process with appropriate settings so that I can optimize for my specific documentation content and use case.
+
+**Why this priority**: Configuration flexibility allows the system to work effectively with different documentation structures and content types.
+
+**Independent Test**: Can be tested by modifying configuration parameters and verifying they affect the embedding process as expected.
+
+**Acceptance Scenarios**:
+
+1. **Given** configuration parameters for chunk size, overlap, and model settings, **When** I run the embedding process, **Then** the system uses the specified parameters for text chunking and embedding
+
+---
+
+### User Story 3 - Verify Embedding Quality (Priority: P3)
+
+As a developer, I want to verify that vector search returns relevant chunks for test queries so that I can confirm the embedding process is working correctly.
+
+**Why this priority**: Quality verification ensures that the embeddings will be useful for downstream retrieval tasks.
+
+**Independent Test**: Can be tested by running test queries against the vector database and examining the relevance of returned results.
+
+**Acceptance Scenarios**:
+
+1. **Given** a test query related to content in the book, **When** I perform a vector search, **Then** the system returns relevant text chunks that contain information related to the query
+
+---
+
+### Edge Cases
+
+- What happens when a URL is inaccessible or returns an error during crawling?
+- How does the system handle very large documents that might cause memory issues during processing?
+- What happens when the Qdrant vector database is temporarily unavailable during ingestion?
+- How does the system handle documents with non-standard encodings or special characters?
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+- **FR-001**: System MUST crawl public Docusaurus URLs and extract clean text content
+- **FR-002**: System MUST chunk the extracted text into appropriate segments for embedding
+- **FR-003**: System MUST generate embeddings using Cohere models for each text chunk
+- **FR-004**: System MUST store embeddings in Qdrant vector database with appropriate indexing
+- **FR-005**: System MUST provide configuration options for chunk size, overlap, and model parameters
+- **FR-006**: System MUST handle errors during crawling gracefully without stopping the entire process
+- **FR-007**: System MUST validate that embeddings are properly stored and indexed in Qdrant
+- **FR-008**: System MUST provide a test interface to verify vector search functionality with sample queries
+
+### Key Entities
+
+- **Document Chunk**: A segment of text extracted from a crawled URL, with associated metadata and embedding vector
+- **Embedding Vector**: Numerical representation of text content generated by Cohere model for similarity matching
+- **Vector Index**: Qdrant database collection containing embeddings with appropriate indexing for fast retrieval
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: All public Docusaurus URLs provided are successfully crawled and cleaned with 95% success rate
+- **SC-002**: Text is properly chunked and embedded with Cohere models in under 10 minutes per 100 pages
+- **SC-003**: Embeddings are stored and indexed in Qdrant successfully with 99% data integrity
+- **SC-004**: Vector search returns relevant chunks for test queries with 90% relevance accuracy based on manual evaluation
+- **SC-005**: The ingestion process can handle at least 500 pages of documentation content without performance degradation

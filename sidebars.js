@@ -5,6 +5,7 @@
 module.exports = {
   tutorialSidebar: [
     'intro',
+    'chatbot',
     {
       type: 'category',
       label: 'PART I – Foundations of Physical AI',

@@ -56,6 +56,11 @@ const config = {
           label: 'Textbook',
         },
         {
+          to: '/chatbot',
+          label: 'Chatbot',
+          position: 'left',
+        },
+        {
           href: 'https://github.com/GOV-STU/book2',
           label: 'GitHub',
           position: 'right',

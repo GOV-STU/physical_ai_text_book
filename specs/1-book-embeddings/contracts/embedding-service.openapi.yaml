@@ -1,0 +1,267 @@
+openapi: 3.0.0
+info:
+  title: Document Embedding Service
+  description: API for ingesting documents, generating embeddings, and storing in vector database
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+    description: Development server
+
+paths:
+  /ingest:
+    post:
+      summary: Start document ingestion job
+      description: Initiates a job to crawl URLs, extract content, generate embeddings, and store in vector database
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngestionRequest'
+      responses:
+        '202':
+          description: Ingestion job started successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestionResponse'
+        '400':
+          description: Invalid request parameters
+        '500':
+          description: Internal server error
+
+  /jobs/{jobId}:
+    get:
+      summary: Get job status
+      description: Retrieve the current status and progress of an ingestion job
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Unique identifier of the job
+      responses:
+        '200':
+          description: Job status retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobStatusResponse'
+        '404':
+          description: Job not found
+        '500':
+          description: Internal server error
+
+  /search:
+    post:
+      summary: Semantic search
+      description: Perform vector similarity search on stored document embeddings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+      responses:
+        '200':
+          description: Search results returned successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+        '400':
+          description: Invalid search parameters
+        '500':
+          description: Internal server error
+
+components:
+  schemas:
+    IngestionRequest:
+      type: object
+      required:
+        - urls
+      properties:
+        urls:
+          type: array
+          items:
+            type: string
+            format: uri
+          description: List of URLs to process
+          example: ["https://example.com/docs/intro", "https://example.com/docs/setup"]
+        config:
+          $ref: '#/components/schemas/IngestionConfig'
+
+    IngestionConfig:
+      type: object
+      properties:
+        chunk_size:
+          type: integer
+          minimum: 100
+          maximum: 2000
+          default: 512
+          description: Size of text chunks
+        chunk_overlap:
+          type: integer
+          minimum: 0
+          maximum: 200
+          default: 50
+          description: Overlap between chunks
+        embedding_model:
+          type: string
+          default: "embed-multilingual-v2.0"
+          description: Cohere model to use for embeddings
+        batch_size:
+          type: integer
+          default: 10
+          description: Number of items to process in each batch
+
+    IngestionResponse:
+      type: object
+      required:
+        - job_id
+        - status
+        - submitted_urls
+      properties:
+        job_id:
+          type: string
+          description: Unique identifier for the ingestion job
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+          description: Current status of the job
+        submitted_urls:
+          type: array
+          items:
+            type: string
+          description: List of URLs submitted for processing
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when job was created
+
+    JobStatusResponse:
+      type: object
+      required:
+        - job_id
+        - status
+        - progress
+      properties:
+        job_id:
+          type: string
+          description: Unique identifier for the ingestion job
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+          description: Current status of the job
+        progress:
+          type: object
+          properties:
+            processed:
+              type: integer
+              description: Number of URLs successfully processed
+            failed:
+              type: integer
+              description: Number of URLs that failed to process
+            total:
+              type: integer
+              description: Total number of URLs in the job
+        started_at:
+          type: string
+          format: date-time
+          description: Timestamp when job started
+        completed_at:
+          type: string
+          format: date-time
+          description: Timestamp when job completed (null if not completed)
+        error_log:
+          type: array
+          items:
+            $ref: '#/components/schemas/ErrorLogEntry'
+
+    ErrorLogEntry:
+      type: object
+      properties:
+        url:
+          type: string
+          description: URL that failed
+        error:
+          type: string
+          description: Error message
+        timestamp:
+          type: string
+          format: date-time
+          description: When error occurred
+
+    SearchRequest:
+      type: object
+      required:
+        - query
+        - top_k
+      properties:
+        query:
+          type: string
+          description: Search query text
+          example: "How to set up the development environment?"
+        top_k:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 5
+          description: Number of results to return
+        filters:
+          type: object
+          properties:
+            source_url:
+              type: string
+              description: Filter results by specific source URL
+            document_title:
+              type: string
+              description: Filter results by document title
+
+    SearchResponse:
+      type: object
+      required:
+        - query
+        - results
+      properties:
+        query:
+          type: string
+          description: Original search query
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchResult'
+        total_results:
+          type: integer
+          description: Total number of results found
+
+    SearchResult:
+      type: object
+      required:
+        - id
+        - content
+        - source_url
+        - similarity_score
+      properties:
+        id:
+          type: string
+          description: Unique identifier of the document chunk
+        content:
+          type: string
+          description: Content of the document chunk
+        source_url:
+          type: string
+          description: Original URL where content was found
+        document_title:
+          type: string
+          description: Title of the document
+        chunk_index:
+          type: integer
+          description: Position of chunk within original document
+        similarity_score:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 1.0
+          description: Similarity score between query and result
